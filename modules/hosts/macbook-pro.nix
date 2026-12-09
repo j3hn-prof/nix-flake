@@ -46,12 +46,22 @@
 
     networking.hostName = "macbook-pro"; # Define your hostname.
 
-    networking.networkmanager.enable = true;
+    networking.wireless.iwd.settings = {
+      IPv6 = {
+        Enabled = true;
+      };
+      Settings = {
+        AutoConnect = true;
+      };
+    };
+    networking.wireless.iwd.enable = true;
     networking.networkmanager.wifi.backend = "iwd";
+
+    time.timeZone = "America/New_York";
 
     users.users.j3hn = {
       isNormalUser = true;
-      extraGroups = ["wheel"]; # Enable ‘sudo’ for the user.
+      extraGroups = ["wheel" "dialout"]; # Enable ‘sudo’ for the user.
     };
 
     environment.systemPackages = [
