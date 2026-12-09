@@ -1,13 +1,13 @@
-{ self, ... }: {
+{self, ...}: {
   flake.nixosModules.cli-utils = {pkgs, ...}: {
-    imports = [ self.nixosModules.fish ];
+    imports = [self.nixosModules.fish];
     environment.systemPackages = [
       pkgs.jq
-      # pkgs.yazi
+      pkgs.yazi
       pkgs.tree
       pkgs.btop
       pkgs.wget
-      pkgs.fastfetch
+      pkgs.bunnyfetch
       pkgs.fd
       pkgs.bat
     ];
