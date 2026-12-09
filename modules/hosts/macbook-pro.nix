@@ -68,6 +68,10 @@
     environment.systemPackages = [
       pkgs.librewolf
       pkgs.pokemmo-installer
+
+      # TODO: Move to sub-flake
+      pkgs.mpv
+      pkgs.aria2
     ];
 
     # Enable Nix Flakes
