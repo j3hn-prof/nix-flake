@@ -1,5 +1,5 @@
 {self, ...}: {
-  flake.nixosModules.helix = { pkgs, ... }: {
+  flake.nixosModules.helix = {pkgs, ...}: {
     environment = {
       systemPackages = [self.packages.${pkgs.stdenv.hostPlatform.system}.helix];
       sessionVariables = {
@@ -27,6 +27,8 @@
         # Language Servers and Formaters
         pkgs.nil
         pkgs.nixfmt
+        pkgs.clang-tools
+        pkgs.typescript-language-server
       ];
       postBuild = ''
         mv $out/bin/wrapper $out/bin/hx
