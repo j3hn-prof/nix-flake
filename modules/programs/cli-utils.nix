@@ -39,5 +39,8 @@
       # trying to use tv to replace all fuzzy finders
       pkgs.television
     ];
+
+    programs.direnv.enable = true;
+    programs.direnv.nix-direnv.enable = true;
   };
 }

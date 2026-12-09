@@ -38,3 +38,6 @@ end
 
 # TV integration
 tv init fish | source
+
+# Direnv integration
+direnv hook fish | source
