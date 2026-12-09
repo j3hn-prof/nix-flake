@@ -10,6 +10,7 @@
       self.nixosModules.ai-tooling
       self.nixosModules.docker
       self.nixosModules.niri
+      self.nixosModules.ghostty
       self.nixosModules.helix
       self.nixosModules.nixtow
     ];
@@ -66,7 +67,6 @@
 
     environment.systemPackages = [
       pkgs.librewolf
-      inputs.ghostty.packages.aarch64-linux.default
       pkgs.pokemmo-installer
     ];
 
