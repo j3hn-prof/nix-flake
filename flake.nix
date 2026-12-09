@@ -14,10 +14,13 @@
     import-tree.url = "github:denful/import-tree";
 
     # Application specific flakes
-    # Ghostty upstream (FIX: vertical flickering bars)
+    # Ghostty upstream
     ghostty.url = "github:ghostty-org/ghostty";
     # Noctalia
     noctalia.url = "github:noctalia-dev/noctalia";
+    # Pi
+    pi.url = "github:lukasl-dev/pi.nix";
+    pi.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs = inputs @ {...}: let

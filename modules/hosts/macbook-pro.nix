@@ -7,6 +7,7 @@
     modules = [
       self.nixosModules.macbook-pro-config
       self.nixosModules.cli-utils
+      self.nixosModules.ai-tooling
       self.nixosModules.docker
       self.nixosModules.niri
       self.nixosModules.helix
