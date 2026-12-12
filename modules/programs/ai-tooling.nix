@@ -6,6 +6,7 @@
         modules = [{
           pi.coding-agent = {
             package = inputs.pi.packages.${pkgs.stdenv.hostPlatform.system}.coding-agent-bun;
+            extraArgs = [ "-c" ];
             environment.PI_SKIP_VERSION_CHECK.value = "1";
             settings = {
               defaultTools = [ "+codemode" ];
