@@ -1,0 +1,9 @@
+{
+  "name": "pi-extensions",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Declaratively bundled npm packages for pi",
+  "dependencies": {
+    "@narumitw/pi-usage": "0.71.1"
+  }
+}
