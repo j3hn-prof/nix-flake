@@ -9,7 +9,7 @@
             environment.PI_SKIP_VERSION_CHECK.value = "1";
             settings = {
               defaultTools = [ "+codemode" ];
-              packages = [ "npm:@hk_net/pi-usage-bars@0.8.0" ];
+              packages = [ "npm:@narumitw/pi-usage@0.71.1" ];
             };
           };
         }];
