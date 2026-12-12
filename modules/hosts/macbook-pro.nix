@@ -12,6 +12,7 @@
       self.nixosModules.niri
       self.nixosModules.ghostty
       self.nixosModules.helix
+      self.nixosModules.artcraft
       self.nixosModules.nixtow
     ];
   };

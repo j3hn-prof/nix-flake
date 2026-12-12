@@ -1,5 +1,25 @@
 {
   "nodes": {
+    "artcraft": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796849809,
+        "narHash": "sha256-wqINKJeE6fWhnVjOptX/UHyD1c+JWD8s/U6Mqb0vZT0=",
+        "owner": "ejb1123",
+        "repo": "artcraft-nix",
+        "rev": "dc12b396321d2bc0e8e18bd8d024b7603de367a6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ejb1123",
+        "repo": "artcraft-nix",
+        "type": "github"
+      }
+    },
     "bun2nix": {
       "inputs": {
         "flake-parts": [
@@ -369,6 +389,7 @@
     },
     "root": {
       "inputs": {
+        "artcraft": "artcraft",
         "flake-parts": "flake-parts",
         "ghostty": "ghostty",
         "import-tree": "import-tree",

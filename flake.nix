@@ -21,6 +21,9 @@
     # Pi
     pi.url = "github:lukasl-dev/pi.nix";
     pi.inputs.nixpkgs.follows = "nixpkgs";
+    # ArtCraft
+    artcraft.url = "github:ejb1123/artcraft-nix";
+    artcraft.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs = inputs @ {...}: let
