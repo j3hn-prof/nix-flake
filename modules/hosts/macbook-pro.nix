@@ -73,7 +73,6 @@
 
     environment.systemPackages = [
       pkgs.librewolf
-      pkgs.pokemmo-installer
 
       # TODO: Move to sub-flake
       pkgs.mpv
