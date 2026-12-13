@@ -24,6 +24,11 @@
     # ArtCraft
     artcraft.url = "github:ejb1123/artcraft-nix";
     artcraft.inputs.nixpkgs.follows = "nixpkgs";
+    # Rex
+    rex.url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
+    rex.inputs.nixpkgs.follows = "nixpkgs";
+    # Rexia
+    rexia.url = "github:hackrdotsh/rexia";
   };
 
   outputs = inputs @ {...}: let

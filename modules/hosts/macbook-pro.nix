@@ -13,6 +13,7 @@
       self.nixosModules.ghostty
       self.nixosModules.helix
       self.nixosModules.artcraft
+      self.nixosModules.rex
       self.nixosModules.nixtow
     ];
   };
