@@ -1,5 +1,5 @@
-{ inputs, ...}: {
-  flake.nixosModules.ghostty = {pkgs, ...}:{
+{inputs, ...}: {
+  flake.nixosModules.ghostty = {pkgs, ...}: {
     environment.systemPackages = [
       inputs.ghostty.packages.${pkgs.stdenv.hostPlatform.system}.default
     ];
