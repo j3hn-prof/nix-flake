@@ -16,6 +16,7 @@
       self.nixosModules.helix
       self.nixosModules.artcraft
       self.nixosModules.rex
+      self.nixosModules.browser
       self.nixosModules.nixtow
     ];
   };
@@ -74,8 +75,6 @@
     };
 
     environment.systemPackages = [
-      pkgs.librewolf
-
       # TODO: Move to sub-flake
       pkgs.mpv
       pkgs.aria2

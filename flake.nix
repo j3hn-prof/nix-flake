@@ -31,6 +31,9 @@
     rex.inputs.nixpkgs.follows = "nixpkgs";
     # Rexia
     rexia.url = "github:hackrdotsh/rexia";
+    # Helium Browser
+    helium-browser.url = "github:schembriaiden/helium-browser-nix-flake";
+    helium-browser.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs = inputs @ {...}: let
