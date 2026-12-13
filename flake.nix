@@ -3,7 +3,7 @@
 
   inputs = {
     # Stable pin for Nixpkgs
-    nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-26.11";
     # Unsable pin of Apple Silicon NixOS Module for modern support
     nixos-apple-silicon.url = "github:nix-community/nixos-apple-silicon";
 
