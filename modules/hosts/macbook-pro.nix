@@ -5,6 +5,8 @@
 }: {
   flake.nixosConfigurations.macbook-pro = inputs.nixpkgs.lib.nixosSystem {
     modules = [
+      inputs.determinate.nixosModules.default
+
       self.nixosModules.macbook-pro-config
       self.nixosModules.cli-utils
       self.nixosModules.ai-tooling

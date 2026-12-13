@@ -4,6 +4,8 @@
   inputs = {
     # Stable pin for Nixpkgs
     nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-26.11";
+    # Determinate Nix
+    determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/*";
     # Unsable pin of Apple Silicon NixOS Module for modern support
     nixos-apple-silicon.url = "github:nix-community/nixos-apple-silicon";
 
