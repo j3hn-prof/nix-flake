@@ -11,14 +11,20 @@ log="$(mktemp)"
 trap 'rm -rf "$cache_dir" "$log"' EXIT
 
 echo "==> Resolving dependencies in $pkg_dir/package.json"
-(
+if ! (
   cd "$pkg_dir"
   npm install --package-lock-only --ignore-scripts --legacy-peer-deps \
     --no-audit --no-fund --cache "$cache_dir"
-)
+) >"$log" 2>&1; then
+  cat "$log" >&2
+  exit 1
+fi
 
-echo "==> Computing npmDepsHash"
-sed -i -E "s|npmDepsHash = \"[^\"]*\";|npmDepsHash = \"$fake_hash\";|" "$pkg_dir/default.nix"
+echo "==> Checking npmDepsHash"
+current_hash="$(sed -nE 's/.*npmDepsHash = "([^"]*)";.*/\1/p' "$pkg_dir/default.nix")"
+if [[ -z "$current_hash" ]]; then
+  sed -i -E "s|npmDepsHash = \"[^\"]*\";|npmDepsHash = \"$fake_hash\";|" "$pkg_dir/default.nix"
+fi
 git add "$pkg_dir/package.json" "$pkg_dir/package-lock.json" "$pkg_dir/default.nix"
 
 if nix build .#pi-extensions --no-link >"$log" 2>&1; then
