@@ -1,12 +1,28 @@
 { inputs, self, ... }: {
   flake.nixosModules.ai-tooling = { pkgs, ... }:
     let
-      piExtensions = self.packages.${pkgs.stdenv.hostPlatform.system}.pi-extensions;
+      system = pkgs.stdenv.hostPlatform.system;
+      piExtensions = self.packages.${system}.pi-extensions;
+
+      piBun = inputs.pi.packages.${system}.coding-agent-bun;
+
+      bunAsPi = pkgs.linkFarm "bun-as-pi" {
+        "bin/pi" = "${pkgs.bun}/bin/bun";
+      };
+
+      # Symlink Bun as `pi` so harnesses can detect its use, a la Rexia.
+      piPackage = piBun.overrideAttrs (old: {
+        postInstall = (old.postInstall or "") + ''
+          substituteInPlace "$out/bin/pi" \
+            --replace-fail "${pkgs.bun}/bin/bun" "${bunAsPi}/bin/pi"
+        '';
+      });
+
       pi = inputs.pi.lib.mkCodingAgent {
         inherit pkgs;
         modules = [{
           pi.coding-agent = {
-            package = inputs.pi.packages.${pkgs.stdenv.hostPlatform.system}.coding-agent-bun;
+            package = piPackage;
             extraArgs = [ "-c" ];
             environment.PI_SKIP_VERSION_CHECK.value = "1";
             settings = {
@@ -17,9 +33,9 @@
               #   2. Run `nix run .#update-pi-extensions`
               #   3. Add the package name (e.g. "@scope/name") to the list below
               # To update versions, bump package.json and repeat step 2.
-              packages = map (name: "${piExtensions}/lib/node_modules/${name}") [
-                "@narumitw/pi-usage"
-              ];
+              packages = map
+                (name: "${piExtensions}/lib/node_modules/${name}")
+                [ "@narumitw/pi-usage" ];
             };
           };
         }];
