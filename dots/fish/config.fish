@@ -36,6 +36,9 @@ function fish_prompt --description 'DOOM rice prompt'
     set_color normal
 end
 
+alias yaoi=yazi
+alias yuri=yazi
+
 # TV integration
 tv init fish | source
 

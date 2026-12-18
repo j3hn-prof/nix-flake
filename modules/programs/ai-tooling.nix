@@ -45,10 +45,12 @@
         {
           pi.coding-agent = {
             package = piPackage;
+            rules = ./APPEND_SYSTEM.md;
             extraArgs = ["-c"];
             environment.PI_SKIP_VERSION_CHECK.value = "1";
             settings = {
               defaultTools = ["+codemode"];
+              codemode.mode = "only";
               # Extensions are bundled into the Nix store from `self.packages.${system}.pi-extensions`
               # To add a new extension:
               #   1. Add it to package.json (same dir as the pi-extensions package).
