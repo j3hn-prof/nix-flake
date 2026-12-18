@@ -26,7 +26,7 @@
     ];
   };
 
-  flake.nixosModules.main-rig-config = { ... }: {
+  flake.nixosModules.main-rig-config = { pkgs, ... }: {
     imports = [
       ./_main-rig-hardware-configuration.nix
     ];
@@ -57,6 +57,7 @@
     # Use the systemd-boot EFI boot loader.
     boot.loader.systemd-boot.enable = true;
     boot.loader.efi.canTouchEfiVariables = true;
+    boot.kernelPackages = pkgs.linuxPackages_latest;
     boot.initrd.kernelModules = [ "amdgpu" ];
     boot.kernelParams = [
       "amdgpu.dcdebugmask=0x10"
