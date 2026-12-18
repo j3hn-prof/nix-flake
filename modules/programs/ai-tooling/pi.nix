@@ -3,7 +3,7 @@
   self,
   ...
 }: {
-  flake.nixosModules.ai-tooling = {pkgs, ...}: {
+  flake.nixosModules.pi = {pkgs, ...}: {
     environment.systemPackages = [
       self.packages.${pkgs.stdenv.hostPlatform.system}.pi
       pkgs.wl-clipboard

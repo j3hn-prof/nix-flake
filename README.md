@@ -68,5 +68,5 @@ runtime. The npm packages live in the `pi-extensions` module's `package.json`.
    `npmDepsHash`, stages the files, and verifies the build. If the lockfile has
    not changed, it exits early.
 3. If you added a new package, add its name to the `packages` list in the
-   `ai-tooling` module (`pi.coding-agent.settings.packages`).
+   `pi` module (`modules/programs/ai-tooling/pi.nix`).
 4. Rebuild Pi.
