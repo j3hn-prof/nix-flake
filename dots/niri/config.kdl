@@ -84,6 +84,13 @@ input {
 // Find more information on the wiki:
 // https://niri-wm.github.io/niri/Configuration:-Outputs
 // Remember to uncomment the node by removing "/-"!
+output "Microstep MSI MAG241C 0x30305344" {
+    mode "1920x1080@144.001"
+    scale 1
+    transform "normal"
+    position x=0 y=0
+}
+
 /-output "eDP-1" {
     // Uncomment this line to disable this output.
     // off
