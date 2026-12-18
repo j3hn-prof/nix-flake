@@ -22,7 +22,7 @@ without breaking their consumers.
 
 - **Host modules** (`nixosConfigurations.<name>`): one per machine, listing
   which modules that host uses. Files prefixed with `_` (such as
-  `_hardware-configuration.nix`) are ignored by `import-tree` and imported
+  `_macbook-pro-hardware-configuration.nix`) are ignored by `import-tree` and imported
   explicitly where needed. Adding a machine only means adding a host module
   and choosing which program modules to import.
 - **Program modules** (`flake.nixosModules.*`): reusable NixOS modules, plus
@@ -38,6 +38,7 @@ without breaking their consumers.
 | Host | Platform | Rebuild Command |
 | --- | --- | --- |
 | `macbook-pro` | `aarch64-linux` | `sudo nixos-rebuild switch --flake <flake-input>#macbook-pro --impure` |
+| `main-rig` | `x86_64-linux` | `sudo nixos-rebuild switch --flake <flake-input>#main-rig` |
 
 ## Running packages
 
