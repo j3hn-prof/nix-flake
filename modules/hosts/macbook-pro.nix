@@ -24,7 +24,7 @@
   flake.nixosModules.macbook-pro-config = {pkgs, ...}: {
     imports = [
       inputs.nixos-apple-silicon.nixosModules.default
-      ./_hardware-configuration.nix
+      ./_macbook-pro-hardware-configuration.nix
     ];
 
     nix.settings = {
