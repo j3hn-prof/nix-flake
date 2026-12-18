@@ -18,6 +18,7 @@
       self.nixosModules.rex
       self.nixosModules.browser
       self.nixosModules.nixtow
+      self.nixosModules.vesktop
     ];
   };
 
